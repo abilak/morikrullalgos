@@ -1,10 +1,10 @@
 # morikrull
 
 Decides Mori and Krull properties for the additive evaluation monoids
-`N_0[alpha_1, ..., alpha_n]` of Yau paper: the cyclic case of Section 5 in any degree, and
+`N_0[alpha_1, ..., alpha_n]` of Yau paper, in particular, the cyclic case of Section 5 in any degree and
 the quadratic multigenerator case of Section 4.
 
-Needs FLINT, GMP, and Normaliz with its C++ headers.
+Requires FLINT, GMP, and Normaliz with its C++ headers.
 
 ## Build
 
@@ -21,8 +21,8 @@ morikrull mori  <generator> [<generator> ...]
 morikrull krull <generator> [<generator> ...]
 ```
 
-A generator is the minimal polynomial of a positive algebraic number, constant coefficient
-first, `p/q` allowed. So `sqrt 2` is `-2,0,1` and the golden ratio is `-1,-1,1`.
+A generator is entered with the the minimal polynomial of a positive algebraic number (constant coefficient
+first and `p/q` allowed). Hence, `sqrt 2` is `-2,0,1` and the golden ratio is `-1,-1,1`.
 
 ```sh
 ./build/morikrull krull -2,0,1           # sqrt 2
@@ -30,18 +30,18 @@ first, `p/q` allowed. So `sqrt 2` is `-2,0,1` and the golden ratio is `-1,-1,1`.
 ./build/morikrull krull -5,0,1 -1,-1,1   # sqrt 5 and the golden ratio
 ```
 
-One generator works in any degree. Several only work when they generate a quadratic field,
-which the program finds from the polynomials — you do not have to name it. Append `@` and a
+One generator works in any degree. Several only work when they generate a quadratic field as this is what we showed in the paper,
+which the program figures out from the polynomials. Append `@` and a
 nearby value to pick between two positive roots:
 
 ```sh
 ./build/morikrull krull 5,-5,1@3.6 -5,0,1   # (5 + sqrt 5)/2, not (5 - sqrt 5)/2
 ```
 
-Output contains the verdict, the reason, and the generating set. For one generator
+Output contains the result, the reason, and the generating set. For one generator
 `alpha^j = [...]` is in the basis `1, alpha, ..., alpha^(d-1)`, and for several, elements print
-as `a + b*sqrt(D)` and the set is `G_m` straight from Section 4, so it can carry a monomial
-the others already span. A failed Krull test adds the lattice hole witnessing it.
+as `a + b*sqrt(D)` and the set is `G_m` as defined in Section 4, meaning it can carry a monomial
+the others already span.
 
 ```
 $ ./build/morikrull krull -5,2,-2,1
